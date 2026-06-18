@@ -17,15 +17,15 @@ runs:
   steps:
     - id: platform
       run: |
-        SKAFFOLD_PLATFORM="$(printf '%s' "$INPUT_PLATFORMS" | jq -r 'join(",")')"
-        echo "platform=$SKAFFOLD_PLATFORM" >> "$GITHUB_OUTPUT"
+        INPUT_PLATFORM="$(printf '%s' "$INPUT_PLATFORMS" | jq -r 'join(",")')"
+        echo "platform=$INPUT_PLATFORM" >> "$GITHUB_OUTPUT"
       shell: bash
       env:
         INPUT_PLATFORMS: ${{ inputs.platforms }}
     - id: skaffold
       run: |
         skaffold config set --global collect-metrics false
-        skaffold build --platform "$SKAFFOLD_PLATFORM"
+        skaffold build --platform "$INPUT_PLATFORM"
         MANIFEST="$(skaffold render)"
         {
           echo 'manifest<<EOF'
@@ -34,5 +34,5 @@ runs:
         } >> "$GITHUB_OUTPUT"
       shell: bash
       env:
-        SKAFFOLD_PLATFORM: ${{ steps.platform.outputs.platform }}
+        INPUT_PLATFORM: ${{ steps.platform.outputs.platform }}
         SKAFFOLD_PROFILE: ${{ inputs.profile }}
