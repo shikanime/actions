@@ -25,7 +25,7 @@ runs:
     - id: skaffold
       run: |
         skaffold config set --global collect-metrics false
-        skaffold build
+        skaffold build --platform "$SKAFFOLD_PLATFORM"
         MANIFEST="$(skaffold render)"
         {
           echo 'manifest<<EOF'
@@ -34,5 +34,4 @@ runs:
         } >> "$GITHUB_OUTPUT"
       shell: bash
       env:
-        SKAFFOLD_PLATFORM: ${{ steps.platform.outputs.platform }}
         SKAFFOLD_PROFILE: ${{ inputs.profile }}
